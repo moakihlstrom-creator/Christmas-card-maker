@@ -8,7 +8,7 @@ Dubbelklicka på `index.html`.
 ## Publicera med GitHub Pages
 1. Lägg `index.html`, `README.md` och mapparna `css`, `js`, `fonts` och `images` överst i repot.
 2. Gå till **Settings → Pages**, välj **Deploy from a branch**, **main** och **/ (root)**, och spara.
-3. Adressen blir https://moakihlstrom-creator.github.io/Christmas-card-maker-website/
+3. Adressen blir https://moakihlstrom-creator.github.io/Christmas-card-maker/
 
 ## Filerna
 | Fil | Innehåll |

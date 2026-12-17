@@ -17,12 +17,12 @@
 @font-face{font-family:'Familjen Grotesk';font-weight:700;font-display:swap;src:url(../fonts/familjen-grotesk-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122}
 
 /* Page */
-:root{color-scheme:light;--paper:#f5f4f2;--ink:#242423;--stage:#dddbd7}
+:root{color-scheme:light;--paper:#f5f4f2;--ink:#242423;--stage:#dddbd7;--line:rgba(36,36,35,.2)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 Archivo,system-ui,sans-serif;overflow-x:clip}
 button,select,input{font:inherit;color:inherit}
-button,select{min-height:44px;border:2px solid var(--ink);background:transparent;border-radius:0;cursor:pointer}
+button,select{min-height:44px;border:1px solid var(--line);background:transparent;border-radius:8px;cursor:pointer}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -34,9 +34,9 @@ h1{font:400 clamp(24px,2.3vw,30px)/1.05 "Archivo Black","Arial Black",sans-serif
 p{margin:0}
 h2{font-size:16px;font-weight:700;margin:0 0 8px}
 .row{display:flex;gap:8px}.row>*{flex:1}
-.main{background:var(--ink);color:var(--paper);font-weight:700;font-size:18px;min-height:56px;width:100%}
+.main{background:var(--ink);color:var(--paper);font-weight:700;min-height:56px;width:100%}
 .chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.chips button{display:grid;padding:0;text-align:left;font-weight:400;font-size:15px}
+.chips button{display:grid;padding:0;text-align:left;font-weight:400;overflow:hidden}
 .chips i{display:flex;height:16px}.chips b{flex:1}.chips span{padding:6px 9px}
 .chips [aria-pressed=true]{background:var(--ink);color:var(--paper)}
 label.s{display:grid;grid-template-columns:1fr auto;font-weight:400}
@@ -45,22 +45,23 @@ label.s input{grid-column:1/-1}
 input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:32px;background:linear-gradient(var(--ink),var(--ink)) center/100% 3px no-repeat;margin:0;cursor:pointer}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--paper);border:8px solid var(--ink)}
 input[type=range]::-moz-range-thumb{width:26px;height:26px;box-sizing:border-box;border-radius:50%;background:var(--paper);border:8px solid var(--ink)}
-.seg{display:flex}.seg button{flex:1 1 auto;font-weight:400;font-size:14px;padding:0 3px}.seg button+button{border-left:0}
+.seg{display:flex;flex-wrap:wrap;gap:8px}.seg button{flex:1 1 auto;font-weight:400;padding:0 3px}
 .seg [aria-pressed=true]{background:var(--ink);color:var(--paper)}
 #sliders,#export{display:grid;gap:10px}
-#txt input,#word{min-height:44px;width:100%;border:2px solid var(--ink);background:transparent;padding:0 10px;border-radius:0}
-#cols input{height:52px;padding:0;border:2px solid var(--ink);background:none;cursor:pointer;border-radius:0}
-#cols input::-webkit-color-swatch-wrapper{padding:0}#cols input::-webkit-color-swatch{border:0;border-radius:0}
+#txt input,#word{min-height:44px;width:100%;border:1px solid var(--line);background:transparent;padding:0 10px;border-radius:8px}
+#cols input{height:52px;padding:0;border:1px solid var(--line);background:none;cursor:pointer;border-radius:8px}
+#cols input::-webkit-color-swatch-wrapper{padding:0}#cols input::-webkit-color-swatch{border:0;border-radius:7px}
 .num{display:flex;align-items:center;gap:10px;font-weight:400}
-.num input{width:8em;flex:1;min-height:44px;border:2px solid var(--ink);background:transparent;padding:0 10px;border-radius:0}
+.num input{width:8em;flex:1;min-height:44px;border:1px solid var(--line);background:transparent;padding:0 10px;border-radius:8px}
 .chk{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:400;cursor:pointer}.chk input{width:22px;height:22px;accent-color:var(--ink)}
 select{padding:0 8px;background:var(--paper)}
 .fine{font-size:14px}
 @media(max-width:660px){main{display:block;height:auto}#stage{position:sticky;top:0;height:56vh;height:56svh;z-index:1}aside{overflow:visible;padding-inline:16px}}
 
-#form,#style{flex-wrap:wrap;gap:8px}#form button,#style button{border-left:2px solid var(--ink)}
+button,select{font-size:16px}
 #form button{flex:1 1 calc(50% - 8px)}
-#style button{flex:1;min-height:52px;font-size:16px;font-weight:700}
+#style button{flex:1;min-height:52px;font-weight:700}
 h1{font-size:clamp(26px,2.5vw,34px)}header p+p{margin-top:10px;font-weight:700}
 :root[data-style=geometric] body{font-family:"Familjen Grotesk",system-ui,sans-serif}:root[data-style=geometric] h1{font-family:"Familjen Grotesk",system-ui,sans-serif;font-weight:700}
+#txt label{display:grid;gap:4px;font-size:14px}#txt label+label{margin-top:4px}#txt input{font-size:16px}
 #txt input::placeholder{color:inherit;opacity:.55}

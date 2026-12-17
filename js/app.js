@@ -50,7 +50,8 @@ const undo=()=>{if(hist.length){last=hist.pop();A=JSON.parse(last);store(last);s
 
 $('style').onclick=e=>{const b=e.target.closest('button');if(b){A.style=b.dataset.v;commit()}};
 seg('fmt',FMT,v=>A.fmt=v);
-$('txt').innerHTML=[0,1,2,3].map(i=>`<input id="t${i}" maxlength="40" aria-label="Text line ${i+1}" placeholder="Text line ${i+1}">`).join('');
+const FIELDS=[['Opening line','I wish you all'],['Second line','From Moa'],['Main greeting','a Merry Christmas'],['Closing line','and a Happy New Year']];
+$('txt').innerHTML=FIELDS.map(([n,x],i)=>`<label for="t${i}">${n}<input id="t${i}" maxlength="40" placeholder="Example: ${x}"></label>`).join('');
 [0,1,2,3].forEach(i=>{$('t'+i).oninput=e=>{A.txt[i]=e.target.value;sync()};$('t'+i).onchange=commit});
 $('rnd').onclick=shuffle;$('play').onclick=toggle;$('undo').onclick=undo;
 $('places').onclick=e=>{const b=e.target.closest('button');if(b){A.looks[A.style]={...look(),...style().start(+b.dataset.i,newSeed()),...(look().word!==undefined?{word:look().word}:{})};commit()}};

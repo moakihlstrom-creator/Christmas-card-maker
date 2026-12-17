@@ -53,7 +53,8 @@ seg('fmt',FMT,v=>A.fmt=v);
 $('txt').innerHTML=['Opening line','Second line','Main greeting','Closing line'].map((n,i)=>`<label for="t${i}">${n}<input id="t${i}" maxlength="40"></label>`).join('');
 [0,1,2,3].forEach(i=>{$('t'+i).oninput=e=>{A.txt[i]=e.target.value;sync()};$('t'+i).onchange=commit});
 $('rnd').onclick=shuffle;$('play').onclick=toggle;$('undo').onclick=undo;
-$('places').onclick=e=>{const b=e.target.closest('button');if(b){A.looks[A.style]={...look(),...style().start(+b.dataset.i,newSeed()),...(look().word!==undefined?{word:look().word}:{})};commit()}};
+// a mood only changes the colours, never the motif or the other settings
+$('places').onclick=e=>{const b=e.target.closest('button');if(b){const[name,cols]=style().moods[b.dataset.i];look().place=name;look().cols=[...cols];commit()}};
 $('word').oninput=e=>{look().word=e.target.value;sync()};$('word').onchange=commit;
 $('swap').onclick=()=>{const c=look().cols;c.push(c.shift());commit()};
 $('seed').onchange=e=>{look().seed=Math.min(99999,Math.max(1,Math.round(+e.target.value)||1));commit()};

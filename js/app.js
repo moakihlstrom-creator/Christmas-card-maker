@@ -7,7 +7,7 @@ const START={style:'overprint',txt:['Santa','wishes you all','a Merry Christmas'
   looks:{overprint:OVERPRINT.start(0,20270),geometric:GEOMETRIC.start(0,20261)}};
 let A=JSON.parse(JSON.stringify(START));
 try{
-  const o=JSON.parse(localStorage.getItem('moa-christmas-card-2'));
+  const o=JSON.parse(localStorage.getItem('moa-christmas-card-3'));
   if(o&&STYLES[o.style]&&Array.isArray(o.txt)&&o.txt.length===4&&Object.keys(STYLES).every(k=>o.looks[k].cols.length===START.looks[k].cols.length))
     A={...A,...o,looks:{overprint:{...A.looks.overprint,...o.looks.overprint},geometric:{...A.looks.geometric,...o.looks.geometric}}};
 }catch(e){}
@@ -42,7 +42,7 @@ function sync(){
   $('seed').value=L.seed;$('mark').checked=A.mark;$('grain').checked=A.grain;$('undo').disabled=!hist.length;$('undo').style.opacity=hist.length?1:.45;
   $('play').textContent=playing?'Pause':'Play';fit();dirty=true;
 }
-const store=t=>{try{localStorage.setItem('moa-christmas-card-2',t)}catch(e){}};
+const store=t=>{try{localStorage.setItem('moa-christmas-card-3',t)}catch(e){}};
 function commit(){const n=JSON.stringify(A);if(n!==last){hist.push(last);if(hist.length>100)hist.shift();last=n;store(n)}sync()}
 const shuffle=()=>{A.looks[A.style]=style().shuffle(look(),newSeed());commit()};
 const toggle=()=>{playing=!playing;sync()};
@@ -50,8 +50,7 @@ const undo=()=>{if(hist.length){last=hist.pop();A=JSON.parse(last);store(last);s
 
 $('style').onclick=e=>{const b=e.target.closest('button');if(b){A.style=b.dataset.v;commit()}};
 seg('fmt',FMT,v=>A.fmt=v);
-const FIELDS=[['Opening line','Santa'],['Second line','wishes you all'],['Main greeting','a Merry Christmas'],['Closing line','and a Happy New Year']];
-$('txt').innerHTML=FIELDS.map(([n,x],i)=>`<label for="t${i}">${n}<input id="t${i}" maxlength="40" placeholder="Example: ${x}"></label>`).join('');
+$('txt').innerHTML=['Opening line','Second line','Main greeting','Closing line'].map((n,i)=>`<label for="t${i}">${n}<input id="t${i}" maxlength="40"></label>`).join('');
 [0,1,2,3].forEach(i=>{$('t'+i).oninput=e=>{A.txt[i]=e.target.value;sync()};$('t'+i).onchange=commit});
 $('rnd').onclick=shuffle;$('play').onclick=toggle;$('undo').onclick=undo;
 $('places').onclick=e=>{const b=e.target.closest('button');if(b){A.looks[A.style]={...look(),...style().start(+b.dataset.i,newSeed()),...(look().word!==undefined?{word:look().word}:{})};commit()}};

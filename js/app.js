@@ -7,7 +7,7 @@ const START={style:'overprint',txt:['Santa','wishes you all','a Merry Christmas'
   looks:{overprint:OVERPRINT.start(0,20270),geometric:GEOMETRIC.start(0,20261)}};
 let A=JSON.parse(JSON.stringify(START));
 try{
-  const o=JSON.parse(localStorage.getItem('moa-christmas-card'));
+  const o=JSON.parse(localStorage.getItem('moa-christmas-card-2'));
   if(o&&STYLES[o.style]&&Array.isArray(o.txt)&&o.txt.length===4&&Object.keys(STYLES).every(k=>o.looks[k].cols.length===START.looks[k].cols.length))
     A={...A,...o,looks:{overprint:{...A.looks.overprint,...o.looks.overprint},geometric:{...A.looks.geometric,...o.looks.geometric}}};
 }catch(e){}
@@ -42,7 +42,7 @@ function sync(){
   $('seed').value=L.seed;$('mark').checked=A.mark;$('grain').checked=A.grain;$('undo').disabled=!hist.length;$('undo').style.opacity=hist.length?1:.45;
   $('play').textContent=playing?'Pause':'Play';fit();dirty=true;
 }
-const store=t=>{try{localStorage.setItem('moa-christmas-card',t)}catch(e){}};
+const store=t=>{try{localStorage.setItem('moa-christmas-card-2',t)}catch(e){}};
 function commit(){const n=JSON.stringify(A);if(n!==last){hist.push(last);if(hist.length>100)hist.shift();last=n;store(n)}sync()}
 const shuffle=()=>{A.looks[A.style]=style().shuffle(look(),newSeed());commit()};
 const toggle=()=>{playing=!playing;sync()};

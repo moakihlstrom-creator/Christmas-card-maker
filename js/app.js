@@ -3,7 +3,7 @@ const $=i=>document.getElementById(i),STYLES={overprint:OVERPRINT,geometric:GEOM
 const FMT=[['1500x2100','Card'],['1080x1080','Square'],['1920x1080','Wide'],['1080x1920','Story']];
 const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),newSeed=()=>R(10000,99999);
 // The greeting, format and print settings are shared. Everything else belongs to each style.
-const START={style:'overprint',txt:['I wish you all','','a Merry Christmas','and a Happy New Year'],mark:true,grain:true,fmt:'1500x2100',
+const START={style:'overprint',txt:['Santa','wishes you all','a Merry Christmas','and a Happy New Year'],mark:true,grain:true,fmt:'1500x2100',
   looks:{overprint:OVERPRINT.start(0,20270),geometric:GEOMETRIC.start(0,20261)}};
 let A=JSON.parse(JSON.stringify(START));
 try{
@@ -50,7 +50,7 @@ const undo=()=>{if(hist.length){last=hist.pop();A=JSON.parse(last);store(last);s
 
 $('style').onclick=e=>{const b=e.target.closest('button');if(b){A.style=b.dataset.v;commit()}};
 seg('fmt',FMT,v=>A.fmt=v);
-const FIELDS=[['Opening line','I wish you all'],['Second line','From Moa'],['Main greeting','a Merry Christmas'],['Closing line','and a Happy New Year']];
+const FIELDS=[['Opening line','Santa'],['Second line','wishes you all'],['Main greeting','a Merry Christmas'],['Closing line','and a Happy New Year']];
 $('txt').innerHTML=FIELDS.map(([n,x],i)=>`<label for="t${i}">${n}<input id="t${i}" maxlength="40" placeholder="Example: ${x}"></label>`).join('');
 [0,1,2,3].forEach(i=>{$('t'+i).oninput=e=>{A.txt[i]=e.target.value;sync()};$('t'+i).onchange=commit});
 $('rnd').onclick=shuffle;$('play').onclick=toggle;$('undo').onclick=undo;

@@ -32,7 +32,7 @@ function build(){
 }
 function sync(){
   if(shown!==A.style)build();
-  const s=style(),L=look(),[k,p]=s.pair(card()),r=document.documentElement.style;r.setProperty('--ink',k);r.setProperty('--paper',p);
+  const s=style(),L=look();
   for(const[key]of s.SL){$('s-'+key).value=L[key];$('o-'+key).textContent=L[key]}
   press('style',A.style);press('form',L.form);press('pos',L.pos);press('fmt',A.fmt);if(s.OPT.type)press('type',L.type);
   $('typebox').hidden=!s.OPT.type;$('wordbox').hidden=L.form!=='letters';if($('s-lift'))$('s-lift').parentNode.hidden=L.form!=='ornament';

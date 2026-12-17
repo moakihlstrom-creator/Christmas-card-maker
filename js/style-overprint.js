@@ -21,7 +21,6 @@ const lum=h=>{const v=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(c=>c<=
 const con=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
 const best=(p,list)=>[...list].sort((a,b)=>con(p,b)-con(p,a))[0];
 const ink=()=>{const p=S.cols[0],k=best(p,S.cols.slice(1));return con(p,k)>=5?k:best(p,['#141414','#ffffff'])};
-const pair=()=>[ink(),S.cols[0]];
 
 // the same number and settings always give the same card
 const rand=(x,y,n)=>{let h=Math.imul(x+911,374761393)^Math.imul(y+677,668265263)^Math.imul(S.seed+n*7919,1274126177);h=Math.imul(h^h>>>13,1103515245);h=Math.imul(h^h>>>15,2246822519);return((h^h>>>16)>>>0)/4294967296};
@@ -134,5 +133,5 @@ function draw(g,w,h,ph){
 const pick=a=>a[Math.floor(Math.random()*a.length)],R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const start=(i,seed)=>{const p=PL[i];return{place:p[0],cols:[...p[1]],form:p[2],scale:p[3],overlap:p[4],chaos:p[5],dots:p[6],sway:p[7],tempo:p[8],pos:p[9],type:p[10],word:'JOLLY',o:[0,0],seed}};
 const shuffle=(S,seed)=>{const p=pick(PL.filter(q=>q[0]!==S.place));return{...S,place:p[0],cols:[...p[1]],form:pick(OPT.form.filter(f=>f[0]!==S.form))[0],type:pick(['sans','serif']),pos:pick(['corners','top','bottom','bottom']),scale:R(3,7),overlap:R(30,95),chaos:R(20,90),dots:pick([0,15,30,45,60]),sway:R(45,85),tempo:R(22,40),o:[0,0],word:WORDS.includes(S.word)?pick(WORDS.filter(x=>x!==S.word)):S.word,seed}};
-return{moods:PL,SL,OPT,start,shuffle,pair:c=>{S=c;return pair()},draw:(g,c,w,h,ph,x,y)=>{S=c;ox=x;oy=y;draw(g,w,h,ph)}};
+return{moods:PL,SL,OPT,start,shuffle,draw:(g,c,w,h,ph,x,y)=>{S=c;ox=x;oy=y;draw(g,w,h,ph)}};
 })();
